@@ -23,7 +23,14 @@ export function NavBrand() {
   const { setHeroViewMode } = useStore();
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    setHeroViewMode("profile");
+    
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+setHeroViewMode("profile");
     if (pathname === routes.home) {
       document
         .getElementById("hero")
@@ -52,6 +59,7 @@ export function NavLinks({
   onItemClick?: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const iconMap: Record<string, any> = {
     Articles: FileText,
     Books: Book,
@@ -61,7 +69,6 @@ export function NavLinks({
 
   const links = NAV_ITEMS.filter((item) => item.label !== "Home").map(
     (item) => ({
-      href: item.path,
       label: item.label,
       icon: iconMap[item.label] || Book,
     }),
@@ -69,24 +76,37 @@ export function NavLinks({
   return (
     <div className={`flex items-center gap-1 md:gap-2 ${className || ""}`}>
       {links.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.label;
+        const handleClick = () => {
+          // Map section labels to page section IDs for smooth scroll
+          const sectionMap: Record<string, string> = {
+            Articles: "recent-posts",
+            Books: "books",
+            Anime: "anime",
+            Hobbies: "hobbies",
+          };
+          const sectionId = sectionMap[link.label];
+          if (sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+              element.scrollIntoView({ behavior: "smooth", block: "start" });
+              router.push(`/${link.label.toLowerCase()}`);
+            }
+          } else {
+            router.push(`/${link.label.toLowerCase()}`);
+          }
+        };
         return (
-          <Link
-            key={link.href}
-            href={link.href}
-            onClick={onItemClick}
+          <button
+            key={link.label}
+            onClick={handleClick}
             className={`group relative flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${isActive ? "text-foreground" : "text-foreground/60 hover:text-foreground"}`}
           >
-            <link.icon
-              size={18}
-              className="transition-transform duration-300 group-hover:scale-110 text-black dark:text-gray-400"
-            />
-            <span
-              className={`text-[11px] uppercase tracking-widest whitespace-nowrap ${isActive ? "font-black" : "font-bold"}`}
-            >
+            <link.icon size={18} className="transition-transform duration-300 group-hover:scale-110 text-black dark:text-gray-400" />
+            <span className={`text-[11px] uppercase tracking-widest whitespace-nowrap ${isActive ? "font-black" : "font-bold"}`}>
               {link.label}
             </span>
-          </Link>
+          </button>
         );
       })}
     </div>

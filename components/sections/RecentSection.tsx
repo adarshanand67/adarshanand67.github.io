@@ -24,7 +24,7 @@ export function RecentSection({
   const isExpanded = expandedSections[id] ?? false;
   return (
     <section
-      className="font-mono max-w-6xl mx-auto px-4 md:px-12 mb-8 cursor-pointer"
+      className="font-mono max-w-6xl mx-auto px-4 md:px-12 mb-8 cursor-pointer" id="recent-posts"
       onClick={() => toggleSectionExpanded(id)}
     >
       <h2 className="text-xl font-black flex items-center gap-2 opacity-90">

@@ -43,7 +43,7 @@ export function TechStackSection() {
   }, []);
 
   return (
-    <div className="font-mono max-w-6xl mx-auto px-4 md:px-6 mb-4">
+    <div className="font-mono max-w-6xl mx-auto px-4 md:px-6 mb-4" id="tech-stack">
       <SectionHeader
         title="Tech Stack"
         isExpanded={isExpanded}
