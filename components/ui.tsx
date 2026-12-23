@@ -77,18 +77,23 @@ export function PillTag({
     "px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 whitespace-nowrap";
 
   const variantClasses = selected
-    ? "bg-gray-200 dark:bg-gray-700 text-black dark:text-white shadow-md scale-105 opacity-100 font-bold"
+    ? "bg-foreground text-background shadow-md scale-105 font-bold"
     : `${
         dimmed
-          ? "bg-gray-100/60 dark:bg-gray-800/60 text-black/40 dark:text-white/40 opacity-70"
-          : "bg-gray-100 dark:bg-gray-800 text-black dark:text-white"
-      } hover:bg-gray-200 dark:hover:bg-gray-700 hover:opacity-100 hover:scale-102`;
+          ? "bg-gray-100/70 dark:bg-gray-800/70 text-foreground/60"
+          : "bg-gray-100 dark:bg-gray-800 text-foreground"
+      } hover:bg-gray-200 dark:hover:bg-gray-700 hover:scale-[1.02]`;
 
   const classes = `${baseClasses} ${variantClasses}`;
 
   if (onClick) {
     return (
-      <button onClick={onClick} className={classes}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={selected}
+        className={classes}
+      >
         {displayLabel}
       </button>
     );
@@ -294,23 +299,25 @@ export function RandomizerButton({ items, onPick }: RandomizerButtonProps) {
 
   return (
     <button
+      type="button"
       onClick={handleRandomize}
       disabled={isRandomizing || items.length === 0}
       className={`
-                relative group flex items-center gap-2 px-4 py-2 
+                relative group flex shrink-0 items-center gap-2 px-4 py-2 
                 bg-gray-100 dark:bg-gray-800 
                 border border-gray-200 dark:border-gray-700 
-                rounded-lg font-mono text-sm font-bold
+                rounded-lg font-mono text-sm font-bold whitespace-nowrap
                 hover:border-foreground transition-all duration-300
                 disabled:opacity-50 disabled:cursor-not-allowed
-                ${isRandomizing ? "border-foreground text-foreground" : "text-gray-700 dark:text-gray-300"}
+                ${isRandomizing ? "border-foreground text-foreground" : "text-foreground/80"}
             `}
     >
       <Shuffle
         size={16}
+        aria-hidden="true"
         className={`transition-transform duration-500 ${isRandomizing ? "animate-spin" : "group-hover:rotate-12"}`}
       />
-      <span>{isRandomizing ? "Picking..." : "Pick for Me"}</span>
+      <span>{isRandomizing ? "Picking…" : "Pick for Me"}</span>
       {isRandomizing && (
         <span className="absolute -top-1 -right-1 flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground opacity-75"></span>

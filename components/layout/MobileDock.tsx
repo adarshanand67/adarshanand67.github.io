@@ -3,68 +3,50 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { Home, FileText, BookOpen, Tv, Gamepad2, Music } from "lucide-react";
-import { routes } from "@/lib/constants";
+import { Home, FileText, BookOpen, Tv, Gamepad2 } from "lucide-react";
+import { NAV_ITEMS, routes } from "@/lib/constants";
 
-import { NAV_ITEMS } from "@/lib/constants";
+const iconMap: Record<string, any> = {
+  Home,
+  Articles: FileText,
+  Books: BookOpen,
+  Anime: Tv,
+  Hobbies: Gamepad2,
+};
 
 export function MobileDock() {
   const pathname = usePathname();
-  const iconMap: Record<string, any> = {
-    Home: Home,
-    Articles: FileText,
-    Books: BookOpen,
-    Anime: Tv,
-    Hobbies: Gamepad2,
-  };
 
-  const navItems = NAV_ITEMS.map((item) => ({
-    ...item,
-    icon: iconMap[item.label] || Home, // Fallback icon
-  }));
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-[100] w-full">
-      <div className="bg-white/80 dark:bg-black/80 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-6 py-4 flex items-center justify-between">
-        {navItems.map((item) => {
-          const isActive = pathname === item.path;
-          return (
-            <Link
-              key={item.label}
-              href={item.path}
-              className="relative flex flex-col items-center gap-1 group"
-            >
-              <div
-                className={`p-2 rounded-xl transition-all duration-300 ${isActive ? "bg-gray-900 text-white dark:bg-white dark:text-black shadow-md" : "text-black dark:text-gray-400 group-hover:text-black dark:group-hover:text-gray-200"}`}
+    <nav
+      aria-label="Mobile navigation"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] w-full"
+    >
+      <div className="bg-white/90 dark:bg-black/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-md mx-auto flex items-stretch justify-between gap-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = iconMap[item.label] || Home;
+            const isActive =
+              pathname === item.path ||
+              (item.path !== routes.home && pathname.startsWith(`${item.path}/`));
+            return (
+              <Link
+                key={item.label}
+                href={item.path}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex flex-1 min-w-0 min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold uppercase tracking-tight transition-colors ${
+                  isActive
+                    ? "bg-foreground/10 text-foreground"
+                    : "text-foreground/60 hover:bg-foreground/5 hover:text-foreground"
+                }`}
               >
-                {<item.icon size={20} />}
-              </div>
-              {isActive && (
-                <motion.div
-                  layoutId="dock-dot"
-                  className="absolute -bottom-1 w-1 h-1 bg-foreground rounded-full"
-                />
-              )}
-            </Link>
-          );
-        })}
-        <Link
-          href={routes.music}
-          className="relative flex flex-col items-center gap-1 group"
-        >
-          <div
-            className={`p-2 rounded-xl transition-all duration-300 ${pathname === routes.music ? "bg-gray-900 text-white dark:bg-white dark:text-black shadow-md" : "text-black dark:text-gray-400 hover:text-black dark:hover:text-gray-200"}`}
-          >
-            <Music size={20} />
-          </div>
-          {pathname === routes.music && (
-            <motion.div
-              layoutId="dock-dot"
-              className="absolute -bottom-1 w-1 h-1 bg-foreground rounded-full"
-            />
-          )}
-        </Link>
+                <Icon size={20} aria-hidden="true" />
+                <span className="max-w-full truncate">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </nav>
   );
 }

@@ -7,7 +7,7 @@ import { NavLinks } from "./Navbar"; // Importing NavLinks from sibling componen
 
 export function Footer() {
   return (
-    <footer className="hidden md:block relative py-16 border-t border-foreground/5 mt-auto font-mono overflow-hidden">
+    <footer className="hidden lg:block relative py-16 border-t border-foreground/5 mt-auto font-mono overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-t from-foreground/[0.02] via-transparent to-transparent pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col items-center">
         <div className="flex items-center gap-6 backdrop-blur-3xl bg-white/50 dark:bg-black/40 rounded-3xl border border-foreground/10 p-6 shadow-2xl mb-8">

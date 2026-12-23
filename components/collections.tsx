@@ -128,14 +128,14 @@ export function CollectionTagFilter({
 
   return (
     <div className="mb-8">
-      <h4 className="text-xs font-bold text-gray-400 mb-3">Filter by Tag</h4>
+      <h4 className="text-xs font-bold text-foreground/60 mb-3">Filter by Tag</h4>
       <div className="flex flex-wrap gap-2">
         {allTags.map((tag) => (
           <PillTag
             key={tag}
             label={tag}
             selected={selectedTag === tag}
-            dimmed={selectedTag !== tag}
+            dimmed={!!selectedTag && selectedTag !== tag}
             onClick={() => onTagSelect(selectedTag === tag ? null : tag)}
             variant="filter"
           />
@@ -184,16 +184,17 @@ export function CollectionHeader({
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {showClear && onClear && (
             <button
+              type="button"
               onClick={onClear}
-              className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs font-bold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all"
+              className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs font-bold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all whitespace-nowrap"
             >
               Clear Filters
             </button>
           )}
-          <div className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-full border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-500">
+          <div className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-full border border-gray-200 dark:border-white/10 text-xs font-bold text-foreground/70 whitespace-nowrap">
             {displayCount} {displayCount === 1 ? "Item" : "Items"}
           </div>
           {onPickRandom &&
@@ -206,14 +207,18 @@ export function CollectionHeader({
       </div>
       <div className="relative group">
         <Search
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-black dark:text-gray-400 group-focus-within:text-black dark:group-focus-within:text-gray-200 transition-colors"
+          aria-hidden="true"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/60 group-focus-within:text-foreground transition-colors"
           size={20}
         />
         <input
-          type="text"
+          type="search"
+          name="search"
+          autoComplete="off"
+          aria-label={(searchPlaceholder || "Search").replace(/\.\.\.$/, "")}
           value={currentSearchValue}
           onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-          placeholder={searchPlaceholder || "Search..."}
+          placeholder={searchPlaceholder || "Search…"}
           className="w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl py-2.5 pl-12 pr-4 text-base focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground/30 transition-all shadow-sm group-hover:shadow-md"
         />
       </div>

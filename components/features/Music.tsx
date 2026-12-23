@@ -94,11 +94,14 @@ export function MusicToggleButton() {
   const { toggleMusicPlayer, isPlaying } = useStore();
   return (
     <button
+      type="button"
       onClick={toggleMusicPlayer}
-      className="hidden md:flex fixed bottom-8 right-6 md:right-8 z-[101] w-14 h-14 bg-white dark:bg-zinc-800 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-full items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 group"
+      aria-label="Toggle music player"
+      title="Music"
+      className="hidden lg:flex fixed bottom-8 right-6 md:right-8 z-[101] w-14 h-14 bg-white dark:bg-zinc-800 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-full items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 group"
     >
       <div className={`relative ${isPlaying ? "animate-pulse" : ""}`}>
-        <Music size={22} className="text-zinc-900 dark:text-zinc-100" />
+        <Music size={22} aria-hidden="true" className="text-zinc-900 dark:text-zinc-100" />
         {isPlaying && (
           <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-900 dark:bg-zinc-100 opacity-75" />

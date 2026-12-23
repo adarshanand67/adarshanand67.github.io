@@ -288,7 +288,7 @@ export class BookCollectionStrategy implements CollectionItemStrategy<Book> {
   renderList(items: Book[]): ReactNode {
     if (!items.length) return null;
     return (
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 md:gap-8 px-4 py-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 px-4 py-8">
         {items.map((book, index) => this.renderItem(book, index))}
       </div>
     );

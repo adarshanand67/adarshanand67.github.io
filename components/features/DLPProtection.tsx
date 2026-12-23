@@ -217,7 +217,7 @@ export function DLPProtection() {
     };
     const style = document.createElement("style");
     style.id = "dlp-style";
-    style.innerHTML = `body { -webkit-touch-callout: none; scrollbar-width: none; } ::-webkit-scrollbar { display: none; } ${isBlur ? "body { overflow: hidden !important; }" : ""}`;
+    style.innerHTML = `body { -webkit-touch-callout: none; } ${isBlur ? "body { overflow: hidden !important; }" : ""}`;
     document.head.appendChild(style);
 
     document.addEventListener("contextmenu", handleContextMenu);

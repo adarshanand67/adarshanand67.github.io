@@ -99,11 +99,17 @@ export function ClientLayout({
       <MobileDock />
       <ShortcutGuide />
 
-      <main className="relative z-10 min-h-screen flex flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-background focus:text-foreground focus:border focus:border-foreground/20"
+      >
+        Skip to content
+      </a>
+      <main id="main" className="relative z-10 min-h-screen flex flex-col">
         {isHome ? (
           <>
             <Hero profile={profile} />
-            <div className="space-y-4 pb-20">
+            <div className="space-y-4 pb-28 lg:pb-20">
               {isFeatureEnabled("enableExperience") && (
                 <ExperienceSection items={experience} />
               )}
@@ -116,7 +122,7 @@ export function ClientLayout({
             </div>
           </>
         ) : (
-          <div className="pt-8 pb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="pt-8 pb-28 lg:pb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {children}
           </div>
         )}
