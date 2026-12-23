@@ -10,18 +10,38 @@ import { tracks } from "@/lib/constants";
 // Types
 // ============================================================================
 
+export interface TerminalPrompt {
+  user: string;
+  host: string;
+  cwd: string;
+  root: boolean;
+}
+
+export interface TerminalLine {
+  id: string;
+  kind: "input" | "output" | "stderr";
+  text: string;
+  prompt?: TerminalPrompt;
+}
+
+export const TERMINAL_LINE_LIMIT = 2000;
+
 export interface TerminalState {
-  lines: string[];
+  lines: TerminalLine[];
   history: string[];
   historyIndex: number;
   input: string;
   isIntroDone: boolean;
   passwordMode: boolean;
   isExpanded: boolean;
+  terminalHeight: number;
+  terminalFontSize: number;
   position: { x: number; y: number };
   isDragging: boolean;
-  setLines: (lines: string[] | ((prev: string[]) => string[])) => void;
-  addLine: (line: string) => void;
+  setLines: (
+    lines: TerminalLine[] | ((prev: TerminalLine[]) => TerminalLine[]),
+  ) => void;
+  addLine: (line: TerminalLine) => void;
   clearLines: () => void;
   setHistory: (history: string[] | ((prev: string[]) => string[])) => void;
   addToHistory: (cmd: string) => void;
@@ -30,6 +50,8 @@ export interface TerminalState {
   setIsIntroDone: (done: boolean) => void;
   setPasswordMode: (mode: boolean) => void;
   setIsExpanded: (expanded: boolean) => void;
+  setTerminalHeight: (height: number) => void;
+  setTerminalFontSize: (size: number) => void;
   setPosition: (pos: { x: number; y: number }) => void;
   setIsDragging: (dragging: boolean) => void;
 }
@@ -120,7 +142,8 @@ export interface TodoState {
 }
 
 export interface AppState
-  extends TerminalState,
+  extends
+    TerminalState,
     MusicState,
     BackToTopState,
     UIState,
@@ -145,24 +168,42 @@ const createTerminalSlice: StateCreator<AppState, [], [], TerminalState> = (
   isIntroDone: false,
   passwordMode: false,
   isExpanded: true,
+  terminalHeight: 420,
+  terminalFontSize: 13,
   position: { x: 0, y: 0 },
   isDragging: false,
   setLines: (lines) =>
     set((state) => ({
-      lines: typeof lines === "function" ? lines(state.lines) : lines,
+      lines: (typeof lines === "function" ? lines(state.lines) : lines).slice(
+        -TERMINAL_LINE_LIMIT,
+      ),
     })),
-  addLine: (line) => set((state) => ({ lines: [...state.lines, line] })),
+  addLine: (line) =>
+    set((state) => ({
+      lines: [...state.lines, line].slice(-TERMINAL_LINE_LIMIT),
+    })),
   clearLines: () => set({ lines: [] }),
   setHistory: (history) =>
     set((state) => ({
       history: typeof history === "function" ? history(state.history) : history,
     })),
-  addToHistory: (cmd) => set((state) => ({ history: [cmd, ...state.history] })),
+  addToHistory: (cmd) =>
+    set((state) => ({
+      history:
+        state.history[0] === cmd
+          ? state.history
+          : [cmd, ...state.history].slice(0, 500),
+      historyIndex: -1,
+    })),
   setHistoryIndex: (index) => set({ historyIndex: index }),
   setInput: (input) => set({ input }),
   setIsIntroDone: (done) => set({ isIntroDone: done }),
   setPasswordMode: (mode) => set({ passwordMode: mode }),
   setIsExpanded: (expanded) => set({ isExpanded: expanded }),
+  setTerminalHeight: (height) =>
+    set({ terminalHeight: Math.max(220, Math.min(1200, Math.round(height))) }),
+  setTerminalFontSize: (size) =>
+    set({ terminalFontSize: Math.max(11, Math.min(20, Math.round(size))) }),
   setPosition: (pos) => set({ position: pos }),
   setIsDragging: (dragging) => set({ isDragging: dragging }),
 });
@@ -299,6 +340,9 @@ export const useStore = create<AppState>()(
         todos: state.todos,
         volume: state.volume,
         isMuted: state.isMuted,
+        history: state.history,
+        terminalHeight: state.terminalHeight,
+        terminalFontSize: state.terminalFontSize,
       }),
     },
   ),

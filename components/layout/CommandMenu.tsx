@@ -29,6 +29,18 @@ import {
 import { routes, NAV_ITEMS } from "@/lib/constants";
 import { siteConfig } from "@/lib/config";
 
+interface CommandItem {
+  icon: React.ComponentType<{ size?: number | string; className?: string }>;
+  label: string;
+  description: string;
+  action: () => unknown;
+}
+
+interface CommandGroup {
+  group: string;
+  items: CommandItem[];
+}
+
 // Hooks
 export function useCommandMenu() {
   const [open, setOpen] = useState(false);
@@ -70,7 +82,7 @@ export function useCommandMenu() {
     Hobbies: GamepadIcon,
   };
 
-  const navItemsFormatted = NAV_ITEMS.map((item) => ({
+  const navItemsFormatted: CommandItem[] = NAV_ITEMS.map((item) => ({
     icon: iconMap[item.label] || Home,
     label: item.label,
     description: descriptionMap[item.label] || "Navigate to page",
@@ -83,7 +95,7 @@ export function useCommandMenu() {
     command();
   }, []);
 
-  const commandGroups = useMemo(
+  const commandGroups = useMemo<CommandGroup[]>(
     () => [
       {
         group: "Navigation",

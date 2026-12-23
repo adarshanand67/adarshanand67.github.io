@@ -24,26 +24,31 @@ export const ViewToggle = ({
   viewMode: "profile" | "terminal";
   setViewMode: (mode: "profile" | "terminal") => void;
 }) => (
-  <div className="hidden md:flex bg-zinc-100 dark:bg-zinc-900 backdrop-blur-md p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 ml-auto pointer-events-auto shadow-sm gap-1">
+  <div className="flex bg-zinc-100 dark:bg-zinc-900 backdrop-blur-md p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 ml-auto pointer-events-auto shadow-sm gap-1">
     <button
+      type="button"
       onClick={() => setViewMode("profile")}
-      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+      aria-pressed={viewMode === "profile"}
+      className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 ${
         viewMode === "profile"
           ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm"
           : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
       }`}
     >
-      <User size={14} /> <span>Profile</span>
+      <User size={14} aria-hidden="true" /> <span>Profile</span>
     </button>
     <button
+      type="button"
+      data-terminal-toggle
       onClick={() => setViewMode("terminal")}
-      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+      aria-pressed={viewMode === "terminal"}
+      className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 ${
         viewMode === "terminal"
           ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm"
           : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
       }`}
     >
-      <TerminalIcon size={14} /> <span>Terminal</span>
+      <TerminalIcon size={14} aria-hidden="true" /> <span>Terminal</span>
     </button>
   </div>
 );
@@ -153,7 +158,7 @@ export function Hero({ profile }: { profile: Profile }) {
               exit={{ opacity: 0, scale: 0.95 }}
               className="w-full"
             >
-              <div className="absolute top-6 right-8 z-20">
+              <div className="mb-3 flex justify-end md:absolute md:top-6 md:right-8 md:z-20 md:mb-0">
                 <ViewToggle
                   viewMode={heroViewMode}
                   setViewMode={setHeroViewMode}

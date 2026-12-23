@@ -90,7 +90,10 @@ export function DLPProtection() {
 
   useEffect(() => {
     if (shouldDisableDLP) return;
+    const isTerminalEvent = (target: EventTarget | null) =>
+      target instanceof Element && !!target.closest("[data-terminal-window]");
     const handleContextMenu = (e: MouseEvent) => {
+      if (isTerminalEvent(e.target)) return;
       e.preventDefault();
       addNotification(
         "Right-click context menu is disabled for security compliance.",
@@ -100,6 +103,7 @@ export function DLPProtection() {
       return false;
     };
     const handleCopyCutPaste = (e: ClipboardEvent) => {
+      if (isTerminalEvent(e.target)) return;
       const target = e.target as HTMLElement;
       if (
         target.tagName === "INPUT" ||
@@ -117,6 +121,7 @@ export function DLPProtection() {
       return false;
     };
     const handleDragStart = (e: DragEvent) => {
+      if (isTerminalEvent(e.target)) return;
       if (e.dataTransfer) {
         e.dataTransfer.clearData();
         e.dataTransfer.setData("text/plain", "Protected Content");
@@ -124,6 +129,7 @@ export function DLPProtection() {
       }
     };
     const handleDragEnd = (e: DragEvent) => {
+      if (isTerminalEvent(e.target)) return;
       e.preventDefault();
       addNotification(
         "Dragging content is prohibited.",
@@ -135,10 +141,16 @@ export function DLPProtection() {
       if (
         target.tagName === "INPUT" ||
         target.tagName === "TEXTAREA" ||
-        target.isContentEditable
+        target.isContentEditable ||
+        isTerminalEvent(e.target)
       )
         return;
       const selection = window.getSelection();
+      const anchor =
+        selection?.anchorNode instanceof Element
+          ? selection.anchorNode
+          : (selection?.anchorNode?.parentElement ?? null);
+      if (anchor?.closest("[data-terminal-window]")) return;
       if (selection && selection.toString().length > 0) {
         selection.removeAllRanges();
         addNotification(
@@ -160,6 +172,17 @@ export function DLPProtection() {
         return;
       }
       const target = e.target as HTMLElement;
+      if (
+        ((e.ctrlKey || e.metaKey) &&
+          e.shiftKey &&
+          ["i", "j", "c"].includes(e.key.toLowerCase())) ||
+        e.key === "F12"
+      ) {
+        addNotification("Inspector tools are blocked.", <Terminal size={16} />);
+        e.preventDefault();
+        return false;
+      }
+      if (isTerminalEvent(e.target)) return;
       const isEditable =
         target &&
         (target.tagName === "INPUT" ||
@@ -192,16 +215,6 @@ export function DLPProtection() {
           e.preventDefault();
           return false;
         }
-      }
-      if (
-        ((e.ctrlKey || e.metaKey) &&
-          e.shiftKey &&
-          ["i", "j", "c"].includes(e.key.toLowerCase())) ||
-        e.key === "F12"
-      ) {
-        addNotification("Inspector tools are blocked.", <Terminal size={16} />);
-        e.preventDefault();
-        return false;
       }
     };
     const handleWindowFocus = () => setIsBlur(false);

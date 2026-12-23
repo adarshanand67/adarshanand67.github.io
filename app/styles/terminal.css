@@ -1,0 +1,41 @@
+:root {
+  --ansi-fg: #1f2328;
+  --ansi-bg: #ffffff;
+  --ansi-black: #1f2328;
+  --ansi-red: #cf222e;
+  --ansi-green: #116329;
+  --ansi-yellow: #8a5a00;
+  --ansi-blue: #0550ae;
+  --ansi-magenta: #8250df;
+  --ansi-cyan: #0e6f7c;
+  --ansi-white: #57606a;
+  --ansi-bright-black: #6e7781;
+  --ansi-bright-red: #a40e26;
+  --ansi-bright-green: #1a7f37;
+  --ansi-bright-yellow: #7d4e00;
+  --ansi-bright-blue: #0969da;
+  --ansi-bright-magenta: #a475f9;
+  --ansi-bright-cyan: #1b7c83;
+  --ansi-bright-white: #111827;
+}
+
+.dark {
+  --ansi-fg: #e6edf3;
+  --ansi-bg: #0b0b0c;
+  --ansi-black: #6b7280;
+  --ansi-red: #f07178;
+  --ansi-green: #7ee787;
+  --ansi-yellow: #f2cc60;
+  --ansi-blue: #79c0ff;
+  --ansi-magenta: #d2a8ff;
+  --ansi-cyan: #56d4dd;
+  --ansi-white: #e6edf3;
+  --ansi-bright-black: #8b949e;
+  --ansi-bright-red: #ff8c94;
+  --ansi-bright-green: #a5f3a5;
+  --ansi-bright-yellow: #ffe08a;
+  --ansi-bright-blue: #a5d6ff;
+  --ansi-bright-magenta: #e2c5ff;
+  --ansi-bright-cyan: #8be9fd;
+  --ansi-bright-white: #ffffff;
+}

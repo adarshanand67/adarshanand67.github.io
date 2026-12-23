@@ -5,9 +5,7 @@ const nextConfig = {
   },
   basePath: "",
   assetPrefix: "",
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  poweredByHeader: false,
   output: "export",
 };
 
